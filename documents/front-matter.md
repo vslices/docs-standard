@@ -1,12 +1,12 @@
 # Document front-matter
 
-This document defines the current semantic identity carried by a VSlices Document artifact.
+This document defines the current semantic identity and explicit documentary relationships carried by a VSlices Document artifact.
 
 It is intentionally smaller than the front-matter explored in `vslices/docs`. The research surface remains evidence and design history; fields are promoted here only when the executable authoring model gives them a demonstrated responsibility.
 
 ## Current persisted identity
 
-A newly created Document currently persists only its artifact family and Document type:
+A newly created Document persists its artifact family and Document type. Documents with justified direct relationships also persist `metadata.relates`:
 
 ```yaml
 ---
@@ -42,6 +42,37 @@ The artifact persists the type identity, not the type definition.
 
 For example, `artifact.type: context` allows Tooling to resolve the Context definition and recover its root question, descendants, admitted scopes, and other type-owned semantics from the installed standard.
 
+## Explicit documentary relationships: `metadata.relates`
+
+`metadata.relates` is a **persisted documentary contract**, not an experimental annotation. Its purpose is to make semantically justified dependencies and influences discoverable so readers and tools can identify **candidates for review when knowledge changes**. A Document without known justified direct relations may omit the field; do not invent edges merely to fill it.
+
+For Markdown Documents in one documentation workspace, the minimal supported representation is:
+
+```yaml
+---
+artifact:
+  kind: document
+  type: consistency
+metadata:
+  relates:
+    - target: ../vocabulary/identity.md
+      relation: depends-on
+      reason: The account rule relies on the meaning of identity defined there
+---
+```
+
+Each entry must preserve:
+
+- **`target`**: a nonempty, resolvable POSIX-style relative path to an existing Document in the same documentation workspace. Resolve relative to the source document's directory. Do not use an absolute path, remote URL, or an unresolved placeholder as a valid local relationship.
+- **`relation`**: a nonempty semantic predicate describing the relationship **from the declaring document to the target**. The vocabulary remains open; distinguish a directional dependency or constraint from mere topical relatedness. Do not assume symmetry or transitivity.
+- **`reason`**: a nonempty explanation of the particular knowledge that justifies this relation. The reason must identify a meaningful aspect of the relationship rather than restating the predicate. Trace its source or decision where evidence is available.
+
+A path is a **locator**, not immutable artifact identity. When moving or renaming documents, update their incoming relationships and verify resolution. A future reference model may add stable artifact identifiers without invalidating the responsibility to preserve relationships.
+
+Validate syntactic presence and local target resolution separately from semantic justification. A working link does not prove that a relation is true. Tags may help discover shared topics, but **a shared tag is not a relation edge**.
+
+A change in one Document can justify examining directly related Documents as **impact candidates**, recording the relationship and reason for review. Do not assert that every candidate is affected, automatically propagate along arbitrary relations, or treat documentary traversal as an established causal impact algorithm.
+
 ## Question identity
 
 The front-matter does not list the questions materialized in the Document.
@@ -72,7 +103,7 @@ The broader front-matter explored during research is classified as follows for t
 | `artifact.target` | deferred | Likely semantic identity/context, but no current authoring transition requires it. |
 | `artifact.language` | deferred | Potential artifact metadata; not required to reconstruct the current progressive Document state. |
 | `metadata.status` | deferred | Lifecycle semantics should be introduced from a real lifecycle case. |
-| `metadata.relates` | deferred | Relations require a stable artifact-reference model that has not yet been established here. |
+| `metadata.relates` | persisted when justified relations exist | Direct, reasoned documentary edges with a locally resolvable relative target enable navigation and impact-review candidates; the path is a locator, not immutable identity. |
 | `document.question` | derived, not persisted | The root question is owned by the Document definition in Docs Standard. Persisting its text would create a second source of truth. |
 | `tooling.schema.version` | deferred | Introduce only when the persisted artifact schema actually needs versioned interpretation or migration. |
 | `tooling.template.*` | not part of the current model | Progressive Documents are not instances of a rigid template. Tooling materializes the currently traversed question surface. |
@@ -89,6 +120,8 @@ Deferred does not mean rejected. It means the current evidence does not justify 
 6. A question block must not repeat Document type identity when the artifact front-matter already establishes it.
 7. Adding ordinary questions or changing question wording in Docs Standard must not require rewriting the artifact front-matter schema.
 8. Fields should be promoted into persisted front-matter only when a real authoring or reconstruction requirement needs them.
+9. Justified direct Document relationships must be represented through `metadata.relates`; all referenced local targets must resolve and every edge must have a meaningful semantic predicate and reason.
+10. The absence of known justified relations must not be filled with speculative edges; relationship traversal indicates review candidates, not established causal impact.
 
 ## Compatibility
 
