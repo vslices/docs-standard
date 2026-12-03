@@ -6,13 +6,14 @@ It is intentionally smaller than the front-matter explored in `vslices/docs`. Th
 
 ## Current persisted identity
 
-A newly created Document persists its artifact family and Document type. Documents with justified direct relationships also persist `metadata.relates`:
+A newly created Document persists its artifact family, Document type, and the concrete semantic subject it explains. Documents with justified direct relationships also persist `metadata.relates`:
 
 ```yaml
 ---
 artifact:
   kind: document
   type: context
+  target: Alive ERP — identity, accounts, and tenancy
 ---
 ```
 
@@ -23,6 +24,7 @@ The same shape applies to every Document type. For example, a Structure Document
 artifact:
   kind: document
   type: structure
+  target: Alive ERP — identity, accounts, and tenancy
 ---
 ```
 
@@ -41,6 +43,20 @@ Identifies the stable Document type whose vocabulary is resolved through the ins
 The artifact persists the type identity, not the type definition.
 
 For example, `artifact.type: context` allows Tooling to resolve the Context definition and recover its root question, descendants, admitted scopes, and other type-owned semantics from the installed standard.
+
+### `artifact.target`
+
+Identifies the **concrete subject explained by this Document**, at the granularity justified by the continuity being documented. The target may be a domain context, process, concept, capability, initiative or another meaningful subject; its name does not require the whole containing domain to be documented.
+
+New Documents must declare a nonempty, human-understandable target whose referent is sufficiently distinguishable in the documentation workspace. Existing Documents without a target remain readable as legacy instances and should be assigned a target when reviewed or materially edited; missing target is not evidence that their subject is unknown.
+
+`artifact.target` does **not** declare that the Document covers its subject exhaustively, that the subject is an architectural bounded context, that the target has a particular hierarchical parent, or that the same target cannot be explained by Documents of different types.
+
+The target expresses **semantic referent**, not artifact identity, filesystem location, or the complete definition of its subject. Target naming alone is not a stable global identifier. If two names are ambiguous, clarify them using the relevant context in their value or accompanying documentation instead of silently merging subjects.
+
+`artifact.scope` remains deferred: it would classify the kind, nature or scale of `artifact.target`, rather than how broadly or deeply a Document answers its root question. Do not invent scope values merely to introduce a target.
+
+The target of a concrete Document is not automatically the target of a Continuity Path instance, even when both participate in the same continuity. A Path can connect Documents about multiple subjects.
 
 ## Explicit documentary relationships: `metadata.relates`
 
@@ -83,7 +99,7 @@ This gives the artifact two complementary identity layers:
 
 ```text
 front-matter
-  -> what Document type is this?
+  -> what Document type is this, and what concrete subject does it explain?
 
 question metadata
   -> which questions from that type are materialized?
@@ -100,7 +116,7 @@ The broader front-matter explored during research is classified as follows for t
 | `artifact.kind` | persisted | Artifact family identity required for a self-describing file. |
 | `artifact.type` | persisted | Stable reference to a Document definition owned by Docs Standard. |
 | `artifact.scope` | deferred | Semantic metadata may be useful, but the authoring need and transition have not yet been demonstrated. Admitted values remain type-owned vocabulary. |
-| `artifact.target` | deferred | Likely semantic identity/context, but no current authoring transition requires it. |
+| `artifact.target` | persisted for newly authored Documents | Identifies the concrete semantic subject explained; legacy instances without it remain readable pending review. |
 | `artifact.language` | deferred | Potential artifact metadata; not required to reconstruct the current progressive Document state. |
 | `metadata.status` | deferred | Lifecycle semantics should be introduced from a real lifecycle case. |
 | `metadata.relates` | persisted when justified relations exist | Direct, reasoned documentary edges with a locally resolvable relative target enable navigation and impact-review candidates; the path is a locator, not immutable identity. |
@@ -112,7 +128,7 @@ Deferred does not mean rejected. It means the current evidence does not justify 
 
 ## Invariants
 
-1. A VSlices Document must be able to identify its artifact family and Document type without depending on its filename, path, visible heading text, or current Docs Standard wording.
+1. A newly authored VSlices Document must identify its artifact family, Document type, and concrete semantic target without relying on its filename, path, visible heading text, or current Docs Standard wording.
 2. Docs Standard owns Document vocabulary: type definitions, stable question ids, question text, question relationships, admitted scopes, and other type-specific constraints.
 3. Tooling owns the authoring and materialization mechanism.
 4. Visible question text is not durable identity.
@@ -122,11 +138,13 @@ Deferred does not mean rejected. It means the current evidence does not justify 
 8. Fields should be promoted into persisted front-matter only when a real authoring or reconstruction requirement needs them.
 9. Justified direct Document relationships must be represented through `metadata.relates`; all referenced local targets must resolve and every edge must have a meaningful semantic predicate and reason.
 10. The absence of known justified relations must not be filled with speculative edges; relationship traversal indicates review candidates, not established causal impact.
+11. `artifact.target` is not a replacement for `metadata.relates[].target`: the former identifies what the source Document explains, while the latter locates a related Document.
+12. Do not infer exhaustive domain coverage, a hierarchical parent, or a technical boundary from a target name.
 
 ## Compatibility
 
 Early experimental Documents encoded the Document type repeatedly inside Tooling-managed question or placeholder comments.
 
-Tooling may continue to read that representation as a compatibility bridge, but newly materialized Documents should use front-matter as the artifact-level identity source and keep question metadata limited to stable question identity.
+Tooling may continue to read that representation as a compatibility bridge, but newly materialized Documents should use front-matter for family/type and target reference, keeping question metadata limited to stable question identity. Existing documents without `artifact.target` remain readable; assigning and validating a concrete target is an authoring migration, not an assertion that current Tooling already implements it.
 
 Compatibility syntax is a Tooling concern, not normative Document vocabulary.
