@@ -1,0 +1,62 @@
+kind: vslices-continuity-path-definition
+version: 0.1
+
+continuity-path:
+  type: research
+
+  purpose: >
+    Preserva continuidad entre preguntas, conocimiento, hipótesis y revisión.
+
+  recommended-traversal: >
+    Explorar las preguntas pertinentes, conservando ramificaciones y revisiones sin imponer una secuencia obligatoria.
+
+  question:
+    id: research
+    text: ¿Cómo se desarrolla y fundamenta nuestro conocimiento sobre esto?
+
+    children:
+      - id: research-question
+        text: ¿Qué buscamos conocer?
+        recommendations:
+          - document: objective
+            role: Expresa la intención
+
+      - id: research-knowledge
+        text: ¿Qué conocimiento está disponible?
+        recommendations:
+          - document: explanation
+            role: Facilita la comprensión
+          - document: observation
+            role: Preserva observaciones
+
+      - id: research-hypotheses
+        text: ¿Qué hipótesis se consideran?
+        recommendations:
+          - document: hypothesis
+            role: Preserva hipótesis
+          - document: assumption
+            role: Explicita supuestos
+
+      - id: research-investigation
+        text: ¿Cómo se investiga?
+        recommendations:
+          - nexus: experiment
+            role: Compone las perspectivas pertinentes al punto del recorrido
+
+      - id: research-results
+        text: ¿Qué se observa e interpreta?
+        recommendations:
+          - document: observation
+            role: Preserva observaciones
+          - document: comparison
+            role: Organiza semejanzas y diferencias
+          - document: diagnostic
+            role: Expresa tensiones observadas
+
+      - id: research-review
+        text: ¿Qué se comprueba o revisa?
+        recommendations:
+          - document: validation
+            role: Preserva resultados de comprobación
+          - document: update
+            role: Expresa cambios

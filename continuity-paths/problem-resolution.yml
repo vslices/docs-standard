@@ -1,0 +1,60 @@
+kind: vslices-continuity-path-definition
+version: 0.1
+
+continuity-path:
+  type: problem-resolution
+
+  purpose: >
+    Preserva continuidad entre problemas, alternativas, realizaciones y evaluación.
+
+  recommended-traversal: >
+    Explorar las preguntas pertinentes, conservando ramificaciones y revisiones sin imponer una secuencia obligatoria.
+
+  question:
+    id: problem-resolution
+    text: ¿Cómo llegamos desde un problema hasta una respuesta evaluable?
+
+    children:
+      - id: problem-resolution-problem
+        text: ¿Qué problema abordamos?
+        recommendations:
+          - nexus: problem
+            role: Compone las perspectivas pertinentes al punto del recorrido
+
+      - id: problem-resolution-understanding
+        text: ¿Cómo lo comprendemos?
+        recommendations:
+          - document: diagnostic
+            role: Expresa tensiones observadas
+          - document: hypothesis
+            role: Preserva hipótesis
+
+      - id: problem-resolution-alternatives
+        text: ¿Qué alternativas existen?
+        recommendations:
+          - document: comparison
+            role: Organiza semejanzas y diferencias
+          - document: viability
+            role: Examina viabilidad
+
+      - id: problem-resolution-response
+        text: ¿Qué respuesta se elige?
+        recommendations:
+          - document: decision-record
+            role: Preserva decisiones
+          - document: strategy
+            role: Expresa la dirección de actuación
+
+      - id: problem-resolution-realization
+        text: ¿Cómo se materializa?
+        recommendations:
+          - nexus: realization
+            role: Compone las perspectivas pertinentes al punto del recorrido
+
+      - id: problem-resolution-evaluation
+        text: ¿Qué resultados obtenemos?
+        recommendations:
+          - document: validation
+            role: Preserva resultados de comprobación
+          - document: feedback
+            role: Preserva retroalimentación

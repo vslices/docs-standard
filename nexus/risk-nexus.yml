@@ -1,0 +1,39 @@
+kind: vslices-nexus-definition
+version: 0.1
+
+nexus:
+  type: risk
+
+  scopes:
+    - risk
+
+  recommendations:
+    - document: context
+      role: Sitúa el elemento en el contexto de risk
+
+    - document: scope
+      role: Delimita el alcance en el contexto de risk
+
+    - document: constraint
+      role: Expresa restricciones en el contexto de risk
+
+    - document: diagnostic
+      role: Expresa tensiones observadas en el contexto de risk
+
+    - document: viability
+      role: Examina viabilidad en el contexto de risk
+
+    - document: strategy
+      role: Expresa la dirección de actuación en el contexto de risk
+
+    - document: hypothesis
+      role: Preserva hipótesis en el contexto de risk
+
+    - document: observation
+      role: Preserva observaciones en el contexto de risk
+
+    - document: validation
+      role: Preserva resultados de comprobación en el contexto de risk
+
+    - document: decision-record
+      role: Preserva decisiones en el contexto de risk

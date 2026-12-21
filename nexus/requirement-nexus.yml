@@ -1,0 +1,36 @@
+kind: vslices-nexus-definition
+version: 0.1
+
+nexus:
+  type: requirement
+
+  scopes:
+    - requirement
+
+  recommendations:
+    - document: context
+      role: Sitúa el elemento en el contexto de requirement
+
+    - document: objective
+      role: Expresa la intención en el contexto de requirement
+
+    - document: scope
+      role: Delimita el alcance en el contexto de requirement
+
+    - document: behavior
+      role: Expresa el comportamiento en el contexto de requirement
+
+    - document: consistency
+      role: Preserva invariantes en el contexto de requirement
+
+    - document: constraint
+      role: Expresa restricciones en el contexto de requirement
+
+    - document: validation
+      role: Preserva resultados de comprobación en el contexto de requirement
+
+    - document: decision-record
+      role: Preserva decisiones en el contexto de requirement
+
+    - document: rationale
+      role: Explica fundamentos en el contexto de requirement

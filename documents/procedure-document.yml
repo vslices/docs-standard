@@ -1,0 +1,9 @@
+kind: vslices-document-definition
+version: 0.1
+
+document:
+  type: procedure
+
+  question:
+    id: procedure
+    text: ¿Cómo debemos proceder para realizar esto?

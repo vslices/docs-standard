@@ -1,0 +1,27 @@
+kind: vslices-nexus-definition
+version: 0.1
+
+nexus:
+  type: history
+
+  scopes:
+    - history
+
+  recommendations:
+    - document: context
+      role: Sitúa el elemento en el contexto de history
+
+    - document: observation
+      role: Preserva observaciones en el contexto de history
+
+    - document: decision-record
+      role: Preserva decisiones en el contexto de history
+
+    - document: update
+      role: Expresa cambios en el contexto de history
+
+    - document: feedback
+      role: Preserva retroalimentación en el contexto de history
+
+    - document: rationale
+      role: Explica fundamentos en el contexto de history

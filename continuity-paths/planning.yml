@@ -1,0 +1,58 @@
+kind: vslices-continuity-path-definition
+version: 0.1
+
+continuity-path:
+  type: planning
+
+  purpose: >
+    Preserva continuidad entre situación, intención, acciones y criterios de logro.
+
+  recommended-traversal: >
+    Explorar las preguntas pertinentes, conservando ramificaciones y revisiones sin imponer una secuencia obligatoria.
+
+  question:
+    id: planning
+    text: ¿Cómo podemos llegar desde nuestro estado actual hasta el objetivo?
+
+    children:
+      - id: planning-current
+        text: ¿Cuál es el estado actual?
+        recommendations:
+          - document: context
+            role: Sitúa el elemento
+          - document: observation
+            role: Preserva observaciones
+
+      - id: planning-goal
+        text: ¿Qué buscamos conseguir?
+        recommendations:
+          - document: objective
+            role: Expresa la intención
+
+      - id: planning-conditions
+        text: ¿Qué condiciones afectan el plan?
+        recommendations:
+          - document: constraint
+            role: Expresa restricciones
+          - document: assumption
+            role: Explicita supuestos
+
+      - id: planning-direction
+        text: ¿Qué dirección seguimos?
+        recommendations:
+          - document: strategy
+            role: Expresa la dirección de actuación
+
+      - id: planning-actions
+        text: ¿Qué acciones y dependencias existen?
+        recommendations:
+          - document: procedure
+            role: Expresa procedimientos
+          - document: structure
+            role: Expresa la organización
+
+      - id: planning-success
+        text: ¿Cómo reconoceremos el logro?
+        recommendations:
+          - document: criterion
+            role: Expresa criterios de evaluación

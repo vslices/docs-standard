@@ -1,0 +1,50 @@
+kind: vslices-continuity-path-definition
+version: 0.1
+
+continuity-path:
+  type: learning
+
+  purpose: >
+    Preserva relaciones conceptuales que facilitan el aprendizaje.
+
+  recommended-traversal: >
+    Explorar las preguntas pertinentes, conservando ramificaciones y revisiones sin imponer una secuencia obligatoria.
+
+  question:
+    id: learning
+    text: ¿Qué necesitamos comprender y cómo se relacionan esos conocimientos?
+
+    children:
+      - id: learning-prior
+        text: ¿Qué conocimientos previos son pertinentes?
+        recommendations:
+          - document: explanation
+            role: Facilita la comprensión
+
+      - id: learning-prerequisites
+        text: ¿Qué conceptos necesitamos comprender?
+        recommendations:
+          - nexus: concept
+            role: Compone las perspectivas pertinentes al punto del recorrido
+
+      - id: learning-central
+        text: ¿Qué buscamos comprender?
+        recommendations:
+          - document: explanation
+            role: Facilita la comprensión
+
+      - id: learning-application
+        text: ¿Cómo se aplica?
+        recommendations:
+          - document: procedure
+            role: Expresa procedimientos
+          - document: realization
+            role: Describe la materialización
+
+      - id: learning-derived
+        text: ¿Qué comprensión adicional habilita?
+        recommendations:
+          - document: explanation
+            role: Facilita la comprensión
+          - document: comparison
+            role: Organiza semejanzas y diferencias

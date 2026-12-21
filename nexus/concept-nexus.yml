@@ -1,0 +1,24 @@
+kind: vslices-nexus-definition
+version: 0.1
+
+nexus:
+  type: concept
+
+  scopes:
+    - concept
+
+  recommendations:
+    - document: domain-vocabulary
+      role: Expresa términos y significados en el contexto de concept
+
+    - document: explanation
+      role: Facilita la comprensión en el contexto de concept
+
+    - document: structure
+      role: Expresa la organización en el contexto de concept
+
+    - document: rationale
+      role: Explica fundamentos en el contexto de concept
+
+    - document: comparison
+      role: Organiza semejanzas y diferencias en el contexto de concept
