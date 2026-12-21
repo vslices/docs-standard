@@ -1,0 +1,56 @@
+kind: vslices-continuity-path-definition
+version: 0.1
+
+continuity-path:
+  type: verification
+
+  purpose: >
+    Preserva continuidad entre expectativas, criterios, comprobación y resultados.
+
+  recommended-traversal: >
+    Explorar las preguntas pertinentes, conservando ramificaciones y revisiones sin imponer una secuencia obligatoria.
+
+  question:
+    id: verification
+    text: ¿Cómo podemos determinar que esto cumple lo esperado?
+
+    children:
+      - id: verification-subject
+        text: ¿Qué se evalúa?
+        recommendations:
+          - document: context
+            role: Sitúa el elemento
+          - document: scope
+            role: Delimita el alcance
+
+      - id: verification-expectations
+        text: ¿Qué se espera?
+        recommendations:
+          - document: behavior
+            role: Expresa el comportamiento
+          - document: consistency
+            role: Preserva invariantes
+
+      - id: verification-criteria
+        text: ¿Qué criterios aplican?
+        recommendations:
+          - document: criterion
+            role: Expresa criterios de evaluación
+
+      - id: verification-mechanisms
+        text: ¿Cómo se comprueba?
+        recommendations:
+          - document: procedure
+            role: Expresa procedimientos
+
+      - id: verification-observations
+        text: ¿Qué se observa?
+        recommendations:
+          - document: observation
+            role: Preserva observaciones
+
+      - id: verification-results
+        text: ¿Qué muestran las comprobaciones?
+        recommendations:
+          - document: validation
+            role: Preserva resultados de comprobación

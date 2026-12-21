@@ -1,0 +1,58 @@
+kind: vslices-continuity-path-definition
+version: 0.1
+
+continuity-path:
+  type: decision-making
+
+  purpose: >
+    Preserva continuidad entre situación, criterios, alternativas y elección.
+
+  recommended-traversal: >
+    Explorar las preguntas pertinentes, conservando ramificaciones y revisiones sin imponer una secuencia obligatoria.
+
+  question:
+    id: decision-making
+    text: ¿Cómo llegamos a determinar qué alternativa adoptar?
+
+    children:
+      - id: decision-making-situation
+        text: ¿Qué situación motiva la elección?
+        recommendations:
+          - document: context
+            role: Sitúa el elemento
+          - document: diagnostic
+            role: Expresa tensiones observadas
+
+      - id: decision-making-criteria
+        text: ¿Qué criterios orientan la elección?
+        recommendations:
+          - document: criterion
+            role: Expresa criterios de evaluación
+          - document: principle
+            role: Expresa principios orientadores
+
+      - id: decision-making-alternatives
+        text: ¿Qué alternativas existen?
+        recommendations:
+          - nexus: proposal
+            role: Compone las perspectivas pertinentes al punto del recorrido
+
+      - id: decision-making-comparison
+        text: ¿Cómo se comparan?
+        recommendations:
+          - document: comparison
+            role: Organiza semejanzas y diferencias
+          - document: viability
+            role: Examina viabilidad
+
+      - id: decision-making-choice
+        text: ¿Qué se decide?
+        recommendations:
+          - document: decision-record
+            role: Preserva decisiones
+
+      - id: decision-making-grounds
+        text: ¿Qué fundamenta la elección?
+        recommendations:
+          - document: rationale
+            role: Explica fundamentos

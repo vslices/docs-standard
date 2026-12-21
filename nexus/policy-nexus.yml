@@ -1,0 +1,27 @@
+kind: vslices-nexus-definition
+version: 0.1
+
+nexus:
+  type: policy
+
+  scopes:
+    - policy
+
+  recommendations:
+    - document: principle
+      role: Expresa principios orientadores en el contexto de policy
+
+    - document: behavior
+      role: Expresa el comportamiento en el contexto de policy
+
+    - document: consistency
+      role: Preserva invariantes en el contexto de policy
+
+    - document: scope
+      role: Delimita el alcance en el contexto de policy
+
+    - document: constraint
+      role: Expresa restricciones en el contexto de policy
+
+    - document: rationale
+      role: Explica fundamentos en el contexto de policy

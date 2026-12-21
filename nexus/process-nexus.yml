@@ -1,0 +1,27 @@
+kind: vslices-nexus-definition
+version: 0.1
+
+nexus:
+  type: process
+
+  scopes:
+    - process
+
+  recommendations:
+    - document: context
+      role: Sitúa el proceso en su contexto operativo
+
+    - document: structure
+      role: Explica participantes y organización del proceso
+
+    - document: behavior
+      role: Explica qué ocurre durante el proceso
+
+    - document: consistency
+      role: Preserva reglas e invariantes del proceso
+
+    - document: scope
+      role: Delimita el proceso
+
+    - document: constraint
+      role: Preserva condiciones que lo restringen

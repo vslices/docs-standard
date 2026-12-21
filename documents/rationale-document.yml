@@ -1,0 +1,9 @@
+kind: vslices-document-definition
+version: 0.1
+
+document:
+  type: rationale
+
+  question:
+    id: rationale
+    text: ¿Por qué esto tiene esta forma?

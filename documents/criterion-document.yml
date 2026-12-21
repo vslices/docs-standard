@@ -1,0 +1,9 @@
+kind: vslices-document-definition
+version: 0.1
+
+document:
+  type: criterion
+
+  question:
+    id: criterion
+    text: ¿Bajo qué criterios evaluamos esto?

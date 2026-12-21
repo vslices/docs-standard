@@ -1,0 +1,39 @@
+kind: vslices-nexus-definition
+version: 0.1
+
+nexus:
+  type: experiment
+
+  scopes:
+    - experiment
+
+  recommendations:
+    - document: context
+      role: Sitúa el elemento en el contexto de experiment
+
+    - document: objective
+      role: Expresa la intención en el contexto de experiment
+
+    - document: scope
+      role: Delimita el alcance en el contexto de experiment
+
+    - document: constraint
+      role: Expresa restricciones en el contexto de experiment
+
+    - document: strategy
+      role: Expresa la dirección de actuación en el contexto de experiment
+
+    - document: hypothesis
+      role: Preserva hipótesis en el contexto de experiment
+
+    - document: realization
+      role: Describe la materialización en el contexto de experiment
+
+    - document: observation
+      role: Preserva observaciones en el contexto de experiment
+
+    - document: validation
+      role: Preserva resultados de comprobación en el contexto de experiment
+
+    - document: feedback
+      role: Preserva retroalimentación en el contexto de experiment

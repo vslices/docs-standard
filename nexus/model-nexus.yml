@@ -1,0 +1,27 @@
+kind: vslices-nexus-definition
+version: 0.1
+
+nexus:
+  type: model
+
+  scopes:
+    - model
+
+  recommendations:
+    - document: structure
+      role: Expresa la organización en el contexto de model
+
+    - document: explanation
+      role: Facilita la comprensión en el contexto de model
+
+    - document: assumption
+      role: Explicita supuestos en el contexto de model
+
+    - document: scope
+      role: Delimita el alcance en el contexto de model
+
+    - document: consistency
+      role: Preserva invariantes en el contexto de model
+
+    - document: validation
+      role: Preserva resultados de comprobación en el contexto de model

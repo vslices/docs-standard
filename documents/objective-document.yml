@@ -1,0 +1,9 @@
+kind: vslices-document-definition
+version: 0.1
+
+document:
+  type: objective
+
+  question:
+    id: objective
+    text: ¿Qué buscamos conseguir?

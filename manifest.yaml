@@ -20,6 +20,18 @@ documents:
   - documents/diagnostic-document.yml
   - documents/validation-document.yml
 
+  - documents/explanation-document.yml
+  - documents/hypothesis-document.yml
+  - documents/observation-document.yml
+  - documents/objective-document.yml
+  - documents/strategy-document.yml
+  - documents/comparison-document.yml
+  - documents/rationale-document.yml
+  - documents/assumption-document.yml
+  - documents/criterion-document.yml
+  - documents/procedure-document.yml
+  - documents/principle-document.yml
+
 support-notes:
   - support-notes/draft.yml
   - support-notes/result.yml
@@ -29,6 +41,20 @@ support-notes:
 nexus:
   - nexus/capability-nexus.yml
   - nexus/service-consumption-nexus.yml
+  - nexus/process-nexus.yml
+  - nexus/actor-nexus.yml
+  - nexus/integration-nexus.yml
+  - nexus/realization-nexus.yml
+  - nexus/problem-nexus.yml
+
+  - nexus/requirement-nexus.yml
+  - nexus/risk-nexus.yml
+  - nexus/history-nexus.yml
+  - nexus/experiment-nexus.yml
+  - nexus/concept-nexus.yml
+  - nexus/proposal-nexus.yml
+  - nexus/policy-nexus.yml
+  - nexus/model-nexus.yml
 
 continuity-paths:
   - continuity-paths/business-driver.yml
@@ -44,3 +70,9 @@ continuity-paths:
   - continuity-paths/software-project.yml
   - continuity-paths/traceability.yml
   - continuity-paths/viability.yml
+  - continuity-paths/research.yml
+  - continuity-paths/problem-resolution.yml
+  - continuity-paths/learning.yml
+  - continuity-paths/planning.yml
+  - continuity-paths/decision-making.yml
+  - continuity-paths/verification.yml

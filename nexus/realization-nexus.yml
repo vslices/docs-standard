@@ -1,0 +1,27 @@
+kind: vslices-nexus-definition
+version: 0.1
+
+nexus:
+  type: realization
+
+  scopes:
+    - realization
+
+  recommendations:
+    - document: realization
+      role: Explica cómo existe concretamente la realización
+
+    - document: structure
+      role: Explica su organización
+
+    - document: behavior
+      role: Explica su funcionamiento
+
+    - document: constraint
+      role: Preserva condiciones de realización
+
+    - document: decision-record
+      role: Preserva decisiones que justifican su forma
+
+    - document: validation
+      role: Preserva evidencia de validación

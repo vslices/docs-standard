@@ -1,0 +1,9 @@
+kind: vslices-document-definition
+version: 0.1
+
+document:
+  type: principle
+
+  question:
+    id: principle
+    text: ¿Qué principios orientan esto?

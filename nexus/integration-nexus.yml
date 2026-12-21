@@ -1,0 +1,27 @@
+kind: vslices-nexus-definition
+version: 0.1
+
+nexus:
+  type: integration
+
+  scopes:
+    - integration
+
+  recommendations:
+    - document: structure
+      role: Explica participantes, contratos y responsabilidades
+
+    - document: behavior
+      role: Explica los intercambios entre participantes
+
+    - document: consistency
+      role: Preserva garantías y coherencia entre participantes
+
+    - document: scope
+      role: Delimita la integración
+
+    - document: constraint
+      role: Preserva restricciones de la integración
+
+    - document: decision-record
+      role: Preserva decisiones que explican la integración

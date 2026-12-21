@@ -1,0 +1,9 @@
+kind: vslices-document-definition
+version: 0.1
+
+document:
+  type: explanation
+
+  question:
+    id: explanation
+    text: ¿Cómo podemos comprender esto?

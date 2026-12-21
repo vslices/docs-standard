@@ -1,0 +1,27 @@
+kind: vslices-nexus-definition
+version: 0.1
+
+nexus:
+  type: actor
+
+  scopes:
+    - actor
+
+  recommendations:
+    - document: context
+      role: Sitúa al actor en los contextos donde participa
+
+    - document: structure
+      role: Explica sus relaciones y responsabilidades
+
+    - document: behavior
+      role: Explica cómo actúa
+
+    - document: scope
+      role: Delimita su participación y autoridad
+
+    - document: consistency
+      role: Preserva reglas que debe respetar
+
+    - document: constraint
+      role: Preserva condiciones que limitan su actuación
