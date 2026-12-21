@@ -29,6 +29,11 @@ support-notes:
 nexus:
   - nexus/capability-nexus.yml
   - nexus/service-consumption-nexus.yml
+  - nexus/process-nexus.yml
+  - nexus/actor-nexus.yml
+  - nexus/integration-nexus.yml
+  - nexus/realization-nexus.yml
+  - nexus/problem-nexus.yml
 
 continuity-paths:
   - continuity-paths/business-driver.yml

@@ -1,0 +1,24 @@
+kind: vslices-nexus-definition
+version: 0.1
+
+nexus:
+  type: problem
+
+  scopes:
+    - problem
+
+  recommendations:
+    - document: context
+      role: Sitúa el problema
+
+    - document: diagnostic
+      role: Explica tensiones y fragilidades observadas
+
+    - document: scope
+      role: Delimita el problema
+
+    - document: constraint
+      role: Preserva condiciones que lo afectan
+
+    - document: feedback
+      role: Preserva observaciones relevantes sobre el problema
